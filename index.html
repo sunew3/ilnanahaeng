@@ -155,7 +155,7 @@ function getWeeks(){
   const today=new Date();today.setHours(0,0,0,0);
   const dow=today.getDay(),mon=new Date(today);
   mon.setDate(today.getDate()-(dow===0?6:dow-1));
-  return[1,0].map(w=>{
+  return[0,1].map(w=>{
     const days=[0,1,2,3,4,5,6].map(d=>{
       const dt=new Date(mon);dt.setDate(mon.getDate()-w*7+d);
       const str=dt.getFullYear()+pad(dt.getMonth()+1)+pad(dt.getDate());
