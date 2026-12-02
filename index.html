@@ -234,8 +234,15 @@ function renderRegister(){
 async function doReg(){
   const name=document.getElementById('ni').value.trim();if(!name)return;
   const btn=document.getElementById('rb');btn.disabled=true;btn.textContent='저장 중…';
-  const{error}=await sb.from('profiles').upsert({id:uid,name,created_at:new Date().toISOString()});
-  if(error){btn.disabled=false;btn.textContent='도장판 참여하기';toast('저장 오류: '+error.message);return;}
+  // 같은 이름의 기존 프로필이 있으면 그 UID 재사용 (다기기 중복 방지)
+  const{data:existing}=await sb.from('profiles').select('id').eq('name',name).limit(1);
+  if(existing&&existing.length>0){
+    uid=existing[0].id;
+    localStorage.setItem('prayer_uid',uid);
+  } else {
+    const{error}=await sb.from('profiles').upsert({id:uid,name,created_at:new Date().toISOString()});
+    if(error){btn.disabled=false;btn.textContent='도장판 참여하기';toast('저장 오류: '+error.message);return;}
+  }
   localStorage.setItem('prayer_name',name);
   renderApp();await loadData();subscribeRealtime();
 }
