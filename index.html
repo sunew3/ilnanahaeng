@@ -84,13 +84,14 @@ body{font-family:var(--font);background:var(--page);color:var(--ink);margin:0;pa
 .cttl{font-family:var(--serif);font-size:1rem;margin:0 0 12px;padding-bottom:8px;border-bottom:1.5px solid var(--ink);}
 
 /* Picker */
-.picker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px;}
-.pb{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border:2px solid var(--grid);border-radius:10px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent;}
+.picker{display:flex;flex-direction:column;gap:9px;margin-bottom:14px;}
+.pb{display:flex;flex-direction:row;align-items:center;gap:12px;padding:11px 14px;border:2px solid var(--grid);border-radius:12px;background:var(--card);cursor:pointer;transition:border-color .15s,background .15s;-webkit-tap-highlight-color:transparent;text-align:left;}
 .pb:active{background:color-mix(in srgb,var(--pc,var(--s1)) 10%,var(--card));}
 .pb.on{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 8%,var(--card));}
 .pb.on .seal{transform:rotate(-5deg) scale(1.08);transition:transform .2s cubic-bezier(.34,1.56,.64,1);}
-.plbl{font-size:.66rem;line-height:1.3;text-align:center;color:var(--fg2);}
-.plbl strong{display:block;font-size:.76rem;color:var(--ink);margin-bottom:1px;}
+.plbl{flex:1;line-height:1.4;color:var(--fg2);font-size:.8rem;}
+.plbl strong{display:block;font-size:.9rem;color:var(--ink);margin-bottom:1px;}
+.plbl .picon{font-size:.85rem;margin-left:2px;}
 
 /* Done row */
 .done{display:flex;align-items:center;gap:10px;padding:10px 12px;border:2px dashed var(--grid);border-radius:10px;margin-bottom:8px;background:color-mix(in srgb,var(--page) 50%,var(--card));}
@@ -131,7 +132,6 @@ textarea{resize:vertical;min-height:72px;line-height:1.65;}
 .spin{text-align:center;padding:28px;font-size:1.5rem;}
 
 @media(max-width:420px){
-  .picker{grid-template-columns:repeat(2,1fr);}
   .g td.sc{width:30px;min-width:24px;}
   .g td.nc{font-size:.74rem;padding:5px 4px;}
   .leg-item{font-size:.65rem;}
@@ -291,7 +291,7 @@ function renderToday(){
   }
   const initSel=ex?.stamp||sel;if(!editing)draftNote=ex?.note||'';
   el.innerHTML=`<p style="font-size:.82rem;color:var(--fg2);margin:0 0 10px">오늘 수행에 맞는 도장을 선택하세요</p>
-<div class="picker">${STAMPS.map(s=>`<button class="pb${initSel===s.id?' on':''}"style="--pc:${s.color}"id="pb-${s.id}"><div class="seal ${s.cls}"style="width:48px;height:48px;font-size:20px">${s.emoji}</div><div class="plbl"><span style="font-size:.85rem">${s.icon}</span><strong>${esc(s.label)}</strong>${esc(s.sub)}</div></button>`).join('')}</div>
+<div class="picker">${STAMPS.map(s=>`<button class="pb${initSel===s.id?' on':''}"style="--pc:${s.color}"id="pb-${s.id}"><div class="seal ${s.cls}"style="width:46px;height:46px;font-size:19px;flex-shrink:0">${s.emoji}</div><div class="plbl"><strong>${esc(s.label)}</strong>${esc(s.sub)}<span class="picon">${s.icon}</span></div></button>`).join('')}</div>
 <div style="margin-bottom:10px"><textarea id="note-ta" placeholder="오늘의 나누기를 적어보세요 (선택)">${esc(draftNote)}</textarea></div>
 <div style="display:flex;gap:8px">${ex?`<button class="btn bs"style="flex:0 0 auto"onclick="cancelEdit()">취소</button>`:''}<button class="btn bd"id="save-btn">${ex?'수정하기':'기록하기'}</button></div>`;
   if(initSel)sel=initSel;
