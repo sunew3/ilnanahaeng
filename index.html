@@ -224,7 +224,8 @@ function renderRegister(){
   <p>천일결사 기도를 함께 기록하고<br>도반들과 나누는 공간입니다.</p>
   <input id="ni" type="text" placeholder="법명 또는 이름" maxlength="20" style="margin-bottom:10px">
   <button class="btn bd" id="rb">도장판 참여하기</button>
-  <p style="font-size:.7rem;color:var(--fg2);margin:10px 0 0">이름은 도반들에게 공개됩니다</p>
+  <p style="font-size:.75rem;color:var(--s1);font-weight:700;margin:10px 0 0;line-height:1.6">⚠️ 매일 동일한 이름을 입력해야<br>데이터가 저장됩니다!</p>
+  <p style="font-size:.7rem;color:var(--fg2);margin:4px 0 0">이름은 도반들에게 공개됩니다</p>
 </div></div>`;
   const ni=document.getElementById('ni');ni.focus();
   ni.addEventListener('keydown',e=>{if(e.key==='Enter')doReg();});
