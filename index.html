@@ -1,4 +1,7 @@
 <title>읽.나.행 도장판</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
@@ -314,7 +317,8 @@ function renderBoard(){
   pts.sort(([a],[b])=>{if(a===uid)return-1;if(b===uid)return 1;return(profiles[a]?.name||'').localeCompare(profiles[b]?.name||'','ko');});
   const weeks=getWeeks();let html='';
   weeks.forEach((week,wi)=>{
-    html+=`<div class="wbar">${wi===0?'1주차':'2주차'} — ${week.label}</div>`;
+    const weekLabel=week.label==='이번 주'?'1주차':'2주차';
+    html+=`<div class="wbar">${weekLabel} — ${week.label}</div>`;
     html+=`<table class="g"><thead><tr><th style="text-align:left;min-width:65px">이름</th>${week.days.map(d=>`<th class="${d.isToday?'tc':''}">${d.dow}<br>${d.label}</th>`).join('')}<th>합계</th></tr></thead><tbody>`;
     pts.forEach(([id,prof])=>{
       const isMe=id===uid;let cnt=0;
