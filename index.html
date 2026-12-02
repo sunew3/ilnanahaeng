@@ -73,15 +73,17 @@ body{font-family:var(--font);background:var(--page);color:var(--ink);margin:0;pa
 .wbar{background:var(--ink);color:var(--card);font-family:var(--serif);font-size:.8rem;padding:4px 14px;}
 
 /* ── Grid ── */
-.g{width:100%;border-collapse:collapse;}
-.g th,.g td{border:1px solid var(--grid);padding:3px 1px;text-align:center;vertical-align:middle;}
-.g th{font-size:.62rem;font-weight:500;color:var(--fg2);background:color-mix(in srgb,var(--page) 50%,var(--card));line-height:1.3;}
+.g{width:100%;border-collapse:separate;border-spacing:0;}
+.g th,.g td{border:1px solid var(--grid);padding:5px 2px;text-align:center;vertical-align:middle;}
+.g th{font-size:.72rem;font-weight:600;color:var(--fg2);background:color-mix(in srgb,var(--page) 50%,var(--card));line-height:1.4;}
 .g th.tc{background:var(--td);color:var(--ink);font-weight:700;}
-.g td.nc{text-align:left;font-size:.8rem;font-weight:600;padding:5px 6px;white-space:nowrap;background:color-mix(in srgb,var(--page) 20%,var(--card));}
-.g td.nc .me{font-size:.52rem;background:var(--s1);color:white;padding:1px 3px;border-radius:3px;margin-left:3px;vertical-align:middle;}
-.g td.sc{width:38px;min-width:28px;}
+.g td.nc{text-align:left;font-size:.88rem;font-weight:700;padding:7px 8px;white-space:nowrap;background:color-mix(in srgb,var(--page) 20%,var(--card));}
+.g td.nc .me{font-size:.55rem;background:var(--s1);color:white;padding:1px 4px;border-radius:3px;margin-left:3px;vertical-align:middle;}
+.g td.sc{width:46px;min-width:40px;padding:5px 4px;}
 .g td.sc.tc{background:color-mix(in srgb,var(--td) 15%,var(--card));}
-.g td.cc{font-size:.68rem;color:var(--fg2);}
+.g td.cc{font-size:.75rem;color:var(--fg2);padding:5px 6px;}
+/* 보드 도장: outline 제거해서 셀 밖으로 안 넘치게 */
+.g .seal{outline:none;box-shadow:none;}
 
 /* ── Check card ── */
 .ccard{background:var(--card);border:2.5px solid var(--ink);border-radius:var(--r);padding:14px;box-shadow:3px 4px 0 rgba(0,0,0,.1);}
@@ -337,8 +339,8 @@ function renderBoard(){
       const cells=week.days.map(d=>{
         if(d.isFuture)return`<td class="sc"></td>`;
         const key=id+'_'+d.str,c=checkins[key];
-        if(c){cnt++;return`<td class="sc${d.isToday?' tc':''}"style="text-align:center">${sealEl(c.stamp,anim.has(key)?'anim':'',28)}</td>`;}
-        return`<td class="sc${d.isToday?' tc':''}"style="text-align:center"><div class="seal ${d.isToday?'tde':'empty'}"style="width:28px;height:28px"></div></td>`;
+        if(c){cnt++;return`<td class="sc${d.isToday?' tc':''}"style="text-align:center">${sealEl(c.stamp,anim.has(key)?'anim':'',36)}</td>`;}
+        return`<td class="sc${d.isToday?' tc':''}"style="text-align:center"><div class="seal ${d.isToday?'tde':'empty'}"style="width:36px;height:36px"></div></td>`;
       });
       html+=`<tr><td class="nc">${esc(prof?.name||'?')}${isMe?'<span class="me">나</span>':''}</td>${cells.join('')}<td class="cc">${cnt}/7</td></tr>`;
     });
