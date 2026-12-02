@@ -42,7 +42,7 @@ body{font-family:var(--font);background:var(--page);color:var(--ink);margin:0;pa
 }
 .seal.c1{--c:var(--s1)}.seal.c2{--c:var(--s2)}.seal.c3{--c:var(--s3)}
 .seal.c4{--c:var(--s4)}.seal.c5{--c:var(--s5)}.seal.c6{--c:var(--s6)}
-.seal.txt{font-family:var(--serif);font-weight:900;line-height:1;}
+.seal.txt{font-family:var(--serif);font-weight:900;line-height:1;color:var(--c);}
 .seal.empty{background:color-mix(in srgb,var(--page) 70%,white);border:1.5px solid var(--grid);outline:none;box-shadow:none;--c:var(--grid);}
 .seal.tde{background:color-mix(in srgb,var(--td) 40%,white);border:1.5px solid var(--s2);outline:none;--c:var(--s2);}
 
@@ -154,7 +154,7 @@ const sb = supabase.createClient(SB_URL, SB_KEY);
 
 // ── Stamps ──
 const STAMPS = [
-  {id:'grp5', cls:'c1',emoji:'🙏',label:'5시 공동정진', sub:'', color:'var(--s1)'},
+  {id:'grp5', cls:'c1',emoji:'🤲',label:'5시 공동정진', sub:'', color:'var(--s1)'},
   {id:'solo5',cls:'c2',emoji:'🧘',label:'5시 개인정진', sub:'', color:'var(--s2)'},
   {id:'ok',   cls:'c3',emoji:'✅',label:'오늘 완료', sub:'오늘 정진 완료!',color:'var(--s3)'},
   {id:'bow3', cls:'c5',emoji:'3', label:'3배만',     sub:'3배만 했어요',   color:'var(--s5)'},
@@ -192,7 +192,7 @@ function sealEl(stampId,extra,size){
   if(!s)return`<div class="seal empty"style="width:${size}px;height:${size}px"></div>`;
   const isTxt=s.emoji.length<=2&&!/\p{Emoji_Presentation}/u.test(s.emoji);
   const cls=`seal ${s.cls}${isTxt?' txt':''}${extra?' '+extra:''}`;
-  const fs=isTxt?Math.round(size*.5):Math.round(size*.44);
+  const fs=isTxt?Math.round(size*.65):Math.round(size*.44);
   return`<div class="${cls}"style="width:${size}px;height:${size}px;font-size:${fs}px"title="${esc(s.sub)}">${s.emoji}</div>`;
 }
 
@@ -279,7 +279,7 @@ function renderApp(){
       <div style="font-size:2rem">🐾</div>
     </div>
     <div class="leg"><span class="leg-ttl">도장</span>
-      ${STAMPS.map(s=>{const isTxt=s.emoji.length<=2&&!/\p{Emoji_Presentation}/u.test(s.emoji);return`<div class="leg-item"><div class="seal ${s.cls}${isTxt?' txt':''}"style="width:20px;height:20px;font-size:${isTxt?10:9}px">${s.emoji}</div><span>${esc(s.sub)}</span></div>`;}).join('')}
+      ${STAMPS.map(s=>{const isTxt=s.emoji.length<=2&&!/\p{Emoji_Presentation}/u.test(s.emoji);return`<div class="leg-item"><div class="seal ${s.cls}${isTxt?' txt':''}"style="width:20px;height:20px;font-size:${isTxt?10:9}px">${s.emoji}</div><span>${esc(s.label)}</span></div>`;}).join('')}
     </div>
     <div style="overflow-x:auto;-webkit-overflow-scrolling:touch"><div id="board-body"></div></div>
   </div>
@@ -299,7 +299,7 @@ function renderToday(){
   }
   const initSel=ex?.stamp||sel;if(!editing)draftNote=ex?.note||'';
   el.innerHTML=`<p style="font-size:.82rem;color:var(--fg2);margin:0 0 10px">오늘 수행에 맞는 도장을 선택하세요</p>
-<div class="picker">${STAMPS.map(s=>{const isTxt=s.emoji.length<=2&&!/\p{Emoji_Presentation}/u.test(s.emoji);return`<button class="pb${initSel===s.id?' on':''}"style="--pc:${s.color}"id="pb-${s.id}"><div class="seal ${s.cls}${isTxt?' txt':''}"style="width:40px;height:40px;font-size:${isTxt?20:17}px;flex-shrink:0">${s.emoji}</div><div class="plbl"><strong>${esc(s.label)}</strong>${esc(s.sub)}</div></button>`;}).join('')}</div>
+<div class="picker">${STAMPS.map(s=>{const isTxt=s.emoji.length<=2&&!/\p{Emoji_Presentation}/u.test(s.emoji);return`<button class="pb${initSel===s.id?' on':''}"style="--pc:${s.color}"id="pb-${s.id}"><div class="seal ${s.cls}${isTxt?' txt':''}"style="width:40px;height:40px;font-size:${isTxt?26:17}px;flex-shrink:0">${s.emoji}</div><div class="plbl"><strong>${esc(s.label)}</strong>${esc(s.sub)}</div></button>`;}).join('')}</div>
 <div style="margin-bottom:10px"><textarea id="note-ta" placeholder="오늘의 나누기를 적어보세요 (선택)">${esc(draftNote)}</textarea></div>
 <div style="display:flex;gap:8px">${ex?`<button class="btn bs"style="flex:0 0 auto"onclick="cancelEdit()">취소</button>`:''}<button class="btn bd"id="save-btn">${ex?'수정하기':'기록하기'}</button></div>`;
   if(initSel)sel=initSel;
